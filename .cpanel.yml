@@ -1,0 +1,8 @@
+---
+deployment:
+  tasks:
+    # TODO: replace CPANELUSER and DOCROOT with the real cPanel username and the
+    # document root of mediamachinefilms.com (e.g. public_html or public_html/mediamachinefilms.com)
+    - export DEPLOYPATH=/home/CPANELUSER/DOCROOT/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -R index.html assets $DEPLOYPATH
