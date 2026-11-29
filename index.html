@@ -85,6 +85,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KF7KGW86SX');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://d2ol7oe51mr4n9.cloudfront.net" crossorigin/>
 <link rel="preconnect" href="https://ctvaws.s3.us-east-1.amazonaws.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
@@ -162,7 +163,8 @@ footer .copy{margin-top:1.6rem;font-size:clamp(.5rem,.6vw,.6rem);color:rgba(255,
 
 <section class="hero">
   <div class="reel" id="reel" aria-hidden="true">
-    <video muted playsinline preload="auto" src="https://ctvaws.s3.us-east-1.amazonaws.com/upload/videos/cliffy-media-showcase/CMHero-Film.mp4"></video>
+    <video muted playsinline preload="auto" src="https://d2ol7oe51mr4n9.cloudfront.net/user_30F3gbwlPxSpTKiZ4tqq5iJysQ9/534ba93f-5f4c-4e4c-b73b-8a0fafe63189.mp4"></video>
+    <video muted playsinline preload="metadata" src="https://ctvaws.s3.us-east-1.amazonaws.com/upload/videos/cliffy-media-showcase/CMHero-Film.mp4"></video>
     <video muted playsinline preload="metadata" src="https://ctvaws.s3.us-east-1.amazonaws.com/upload/videos/cliffy-media-showcase/Commercials/CM-Commercial-Dirty-Boxing.mp4"></video>
     <video muted playsinline preload="metadata" src="https://ctvaws.s3.us-east-1.amazonaws.com/upload/videos/cliffy-media-showcase/Commercials/Subaru+Ending_1.mp4"></video>
     <video muted playsinline preload="metadata" src="https://ctvaws.s3.us-east-1.amazonaws.com/upload/videos/cliffy-media-showcase/Commercials/Diplo+Run+Club+4K.mp4"></video>
@@ -277,7 +279,7 @@ footer .copy{margin-top:1.6rem;font-size:clamp(.5rem,.6vw,.6rem);color:rgba(255,
   document.getElementById('yr').textContent=new Date().getFullYear();
   var t=setInterval(function(){n=Math.min(n+Math.ceil(Math.random()*7),95);loader.textContent=n+'%';},70);
   function start(){clearInterval(t);loader.textContent='100%';setTimeout(function(){loader.classList.add('done');page.classList.add('in');},250);play(0);}
-  function play(k){var v=vids[k];vids.forEach(function(x,j){if(j!==k)x.classList.remove('on');});v.currentTime=0;v.classList.add('on');var p=v.play();if(p&&p.catch)p.catch(function(){});try{vids[(k+1)%vids.length].load();}catch(e){}clearTimeout(v._to);v._to=setTimeout(function(){play((k+1)%vids.length);},7000);}
+  function play(k){var v=vids[k];vids.forEach(function(x,j){if(j!==k)x.classList.remove('on');});v.currentTime=0;v.classList.add('on');var p=v.play();if(p&&p.catch)p.catch(function(){});try{vids[(k+1)%vids.length].load();}catch(e){}clearTimeout(v._to);var d=v.duration,ms=(isFinite(d)&&d>0)?Math.min(Math.max(d*1000,4000),20000):7000;v._to=setTimeout(function(){play((k+1)%vids.length);},ms);}
   var started=false;function go(){if(!started){started=true;start();}}
   vids[0].addEventListener('canplay',go,{once:true});setTimeout(go,4500);
 })();
