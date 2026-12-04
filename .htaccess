@@ -17,6 +17,9 @@ RewriteRule ^(index\.html)?$ /index.md [L]
 RewriteRule ^contact/?$ https://cliffymedia.com/contact [L,R=301]
 
 AddType "text/markdown; charset=UTF-8" .md
+<Files "oauth-protected-resource">
+  ForceType application/json
+</Files>
 <IfModule mod_headers.c>
   <FilesMatch "^index\.(html|md)$">
     Header merge Vary Accept

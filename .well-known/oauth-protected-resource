@@ -1,0 +1,7 @@
+{
+  "resource": "https://mediamachinefilms.com",
+  "resource_name": "Media Machine Films",
+  "authorization_servers": ["https://mediamachinefilms.com"],
+  "scopes_supported": ["read"],
+  "bearer_methods_supported": ["header"]
+}
