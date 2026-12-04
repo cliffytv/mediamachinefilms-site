@@ -8,8 +8,24 @@ RewriteRule ^ https://mediamachinefilms.com%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTP_HOST} ^www\.mediamachinefilms\.com$ [NC]
 RewriteRule ^ https://mediamachinefilms.com%{REQUEST_URI} [L,R=301]
 
+# Markdown for Agents: serve index.md to clients that send Accept: text/markdown.
+# Browsers don't send it, so HTML stays the default.
+RewriteCond %{HTTP:Accept} text/markdown [NC]
+RewriteRule ^(index\.html)?$ /index.md [L]
+
 # Contact page redirects to Cliffy Media contact
 RewriteRule ^contact/?$ https://cliffymedia.com/contact [L,R=301]
+
+AddType "text/markdown; charset=UTF-8" .md
+<IfModule mod_headers.c>
+  <FilesMatch "^index\.(html|md)$">
+    Header merge Vary Accept
+  </FilesMatch>
+  # Approximate token count of index.md (characters / 4); update when index.md changes
+  <Files "index.md">
+    Header set x-markdown-tokens "922"
+  </Files>
+</IfModule>
 
 # Compression and caching
 <IfModule mod_deflate.c>
